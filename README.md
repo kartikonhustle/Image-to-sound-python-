@@ -1,55 +1,119 @@
-# image-to-sound-python-
+# 🖼️ Image to Sound Converter
 
-Intro
---------
-This repo will help you get started on how you can get started with Optical character recognition (*OCR*) and speech synthesis in python by building a simple project that will be converting an image into an audible sounds, combining both **OCR** and **SPeech synthesis** in one application
+A Python-based application that converts text from images into speech audio. It uses **OCR (Optical Character Recognition)** to extract text from images and **Text-to-Speech (TTS)** technology to generate an audio file.
 
+## 🚀 Features
 
-Full article
-------------
-The full article for this source code can be found on [my blog](kalebujordan.com) on an article named [How to convert image to sound in Python ](https://kalebujordan.com/image-to-sound-in-python/).
+- Extracts text from images using Tesseract OCR.
+- Converts extracted text into speech.
+- Generates MP3 audio files.
+- Supports image selection from the computer.
+- Simple and easy-to-use Python application.
+- Handles errors during image processing and audio generation.
 
+## 🛠️ Technologies Used
 
-Getting started 
------------------
-In order to use this code, firstly clone the repo using **git** or download the zip file manually
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Tesseract OCR | Text extraction from images |
+| Pytesseract | Python interface for Tesseract |
+| Pillow (PIL) | Image processing |
+| gTTS | Text-to-speech conversion |
+| Tkinter | File selection interface |
 
-```bash
-$-> git clone https://github.com/Kalebu/image-to-sound-python-
-$->cd image-to-sound-python-
-$ image-to-sound-python--> python app.py
+## 📁 Project Structure
+
+```text
+Image-to-Sound-Python/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-Dependancies 
--------------
-In order to run this code you're supposed to have **pytesseract** and **google text to sound** libary installed
-on your machine, you can just use *pip* command to this.
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
--> pip install pytesseract
--> pip install gTTS
+git clone https://github.com/YOUR-USERNAME/image-to-sound-python-.git
 ```
 
-**Note**: Installing pytesseeract can be an issue sometimes, so there ways in which you could do this effectively, to see how I recommend you going through the article [How to convert image to sound in Python ](https://kalebujordan.com/image-to-sound-in-python/)
-.
+### 2. Open the Project Folder
 
+```bash
+cd image-to-sound-python-
+```
 
-How to run 
-------------
-By default the script will load an image with name **image.jpg** from its current directory
-to change it adjust the it to be the your new image name.
+### 3. Create a Virtual Environment
 
-<img src="image_name.png" alt="drawing" width="400"/>
+```bash
+python -m venv venv
+```
 
-Explore it 
------------
-Now keep explore it by testing it with various input picture to see what kinda of sound it produces 
+### 4. Activate Virtual Environment
 
-Give it a star 
---------------
-Did you find this information useful, then give it a star 
+Windows:
 
+```bash
+venv\Scripts\activate
+```
 
-Credits
------------
-All the credits to [kalebu](github.com/kalebu)
+### 5. Install Required Libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Install Tesseract OCR
+
+Download and install Tesseract OCR for Windows:
+
+https://github.com/UB-Mannheim/tesseract/wiki
+
+Update the Tesseract executable path in `app.py` according to your installation location.
+
+Example:
+
+```python
+pytesseract.pytesseract.tesseract_cmd = r"E:\Tesseract-OCR\tesseract.exe"
+```
+
+## ▶️ How to Run
+
+Run the following command:
+
+```bash
+python app.py
+```
+
+1. Select an image from your computer.
+2. The application extracts text from the image.
+3. Extracted text is converted into speech.
+4. An MP3 audio file is generated and saved in the project directory.
+
+## 📦 Requirements
+
+All required Python packages are listed in `requirements.txt`.
+
+Tesseract OCR must be installed separately.
+
+## 🔮 Future Improvements
+
+- Support for multiple image formats.
+- Multiple language support.
+- Better graphical user interface.
+- Adjustable speech speed and voice options.
+- Support for PDF text extraction.
+
+## 👨‍💻 Author
+
+**Kartik**
+
+GitHub: kartikonhustle
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
