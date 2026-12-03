@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to Sound Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Image<span>To</span>Sound</h1>
+            <p>Turn your images into spoken words.</p>
+        </header>
+
+        <main class="card">
+            <h2>Convert Image to Audio</h2>
+            <p class="subtitle">Upload an image and let us do the magic.</p>
+
+<form id="uploadForm">
+
+    <label for="imageInput" class="upload-box">
+        <div class="upload-icon">↑</div>
+        <h3>Choose an image</h3>
+        <p>JPG, JPEG or PNG</p>
+
+        <input type="file"
+               id="imageInput"
+               name="image"
+               accept=".jpg,.jpeg,.png"
+               required>
+    </label>
+
+    <p id="fileName">No image selected</p>
+
+    <img id="preview" alt="Image preview">
+
+    <button type="submit" id="convertBtn">
+        Convert to Speech
+    </button>
+
+</form>
+
+            <div id="status"></div>
+
+            <section id="result" hidden>
+                <h3>Extracted Text</h3>
+                <div id="extractedText"></div>
+
+                <h3>Your Audio</h3>
+                <audio id="audioPlayer" controls></audio>
+
+                <a id="downloadBtn" href="/audio" download="sound.mp3">
+                    Download MP3
+                </a>
+            </section>
+        </main>
+
+        <footer>Powered by Python · Flask · Tesseract OCR · gTTS</footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("uploadForm");
+        const input = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+        const statusBox = document.getElementById("status");
+
+        input.addEventListener("change", () => {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById("fileName").textContent = file.name;
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (!input.files.length) return;
+
+            const button = document.getElementById("convertBtn");
+            button.disabled = true;
+            button.textContent = "Converting...";
+            statusBox.textContent = "Extracting text and generating audio...";
+            document.getElementById("result").hidden = true;
+
+            try {
+                const data = new FormData();
+                data.append("image", input.files[0]);
+
+                const response = await fetch("/convert", {
+                    method: "POST",
+                    body: data
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Conversion failed");
+                }
+
+                document.getElementById("extractedText").textContent = result.text;
+                document.getElementById("audioPlayer").src =
+                    result.audio + "?t=" + Date.now();
+
+                document.getElementById("downloadBtn").href =
+                    result.audio + "?download=1&t=" + Date.now();
+
+                document.getElementById("result").hidden = false;
+                statusBox.textContent = "Conversion successful!";
+            } catch (error) {
+                statusBox.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Convert to Speech";
+            }
+        });
+    </script>
+</body>
+</html>
